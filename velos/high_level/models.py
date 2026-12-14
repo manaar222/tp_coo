@@ -170,29 +170,30 @@ class Transport (models.Model):
 	}
 
 
-class Operation (models.Model):
-	nom = models.CharField(max_length=100)
-	operation_suivante = models.ForeignKey(
-	"self",
-	on_delete=models.PROTECT,
-	null=True,
-	blank=True,
-	)
-	cout = models.FloatField()
-	machine = models.ForeignKey(
-	Machine,
-	on_delete=models.PROTECT,
-	)
-	heures_de_travail = models.IntegerField()
-	consommation_electrique = models.FloatField()
-	quantite_produits = models.ForeignKey(
-	"QuantiteProduit",
-	on_delete=models.PROTECT,
-	blank=True,
-	null=True,
-	)
-	
-	def __str__(self):
+
+class Operation(models.Model):
+    nom = models.CharField(max_length=100)
+    operation_suivante = models.ForeignKey(
+        "self",
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+    )
+    cout = models.FloatField()
+    machine = models.ForeignKey(
+        Machine,
+        on_delete=models.PROTECT,
+    )
+    heures_de_travail = models.IntegerField()
+    consommation_electrique = models.FloatField()
+    quantite_produits = models.ForeignKey(
+        "QuantiteProduit",
+        on_delete=models.PROTECT,
+        blank=True,
+        null=True,
+    )
+
+    def __str__(self):
         return self.nom
 
     def costs(self):
@@ -208,41 +209,43 @@ class Operation (models.Model):
         )
 
     def json(self):
-		return{
-		"nom" : self.nom,
-		"operation_suivante": (
-    		self.operation_suivante.pk
-    		if self.operation_suivante
-    		else None
-		), 
-		"cout" : self.cout,
-		"machine" : self.machine.pk,
-		"heures_de_travail" : self.heures_de_travail,
-		"consommation_electrique" : self.consommation_electrique,
-		"quantite_produits": (
-    		self.quantite_produits.pk
-    		if self.quantite_produits
-    		else None
-		),
-	}
-	def json_extended(self):
-		return{
-		"nom" : self.nom,
-		"operation_suivante" : (
-            self.operation_suivante.json()
-            if self.operation_suivante
-            else None
-        ),
-		"cout" : self.cout,
-		"machine" : self.machine.json_extended(),
-		"heures_de_travail" : self.heures_de_travail,
-		"consommation_electrique" : self.consommation_electrique,
-		"quantite_produits": (
-			self.quantite_produits.json() 
-			if self.quantite_produits 
-			else None
-		),
-	}
+        return {
+            "nom": self.nom,
+            "operation_suivante": (
+                self.operation_suivante.pk
+                if self.operation_suivante
+                else None
+            ),
+            "cout": self.cout,
+            "machine": self.machine.pk,
+            "heures_de_travail": self.heures_de_travail,
+            "consommation_electrique": self.consommation_electrique,
+            "quantite_produits": (
+                self.quantite_produits.pk
+                if self.quantite_produits
+                else None
+            ),
+        }
+
+    def json_extended(self):
+        return {
+            "nom": self.nom,
+            "operation_suivante": (
+                self.operation_suivante.json()
+                if self.operation_suivante
+                else None
+            ),
+            "cout": self.cout,
+            "machine": self.machine.json_extended(),
+            "heures_de_travail": self.heures_de_travail,
+            "consommation_electrique": self.consommation_electrique,
+            "quantite_produits": (
+                self.quantite_produits.json()
+                if self.quantite_produits
+                else None
+            ),
+        }
+
 	
 	
 class QuantiteProduit (models.Model):
