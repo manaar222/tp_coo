@@ -193,8 +193,9 @@ class Operation (models.Model):
 	)
 	
 	def __str__(self):
-		return self.nom
-	def costs(self):
+        return self.nom
+
+    def costs(self):
         lieu = Lieu.objects.get(
             quantite_machines__machine=self.machine
         )
@@ -205,7 +206,8 @@ class Operation (models.Model):
             + self.heures_de_travail * pays.salaire_minimum
             + self.consommation_electrique * pays.tarif_electrique
         )
-	def json(self):
+
+    def json(self):
 		return{
 		"nom" : self.nom,
 		"operation_suivante": (
