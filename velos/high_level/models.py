@@ -223,13 +223,13 @@ class Operation (models.Model):
             else None
         ),
 		"cout" : self.cout,
-		"machine" : self.machine.json(),
+		"machine" : self.machine.json_extended(),
 		"heures_de_travail" : self.heures_de_travail,
 		"consommation_electrique" : self.consommation_electrique,
 		"quantite_produits": (
 			self.quantite_produits.json() 
 			if self.quantite_produits 
-			else None,
+			else None
 		),
 	}
 	
@@ -378,9 +378,9 @@ class PointDeVente (models.Model):
 	def json_extended(self):
 		return{
 		"nom" : self.nom,
-		"lieu" : self.lieu.json(), 
+		"lieu" : self.lieu.json_extended(), 
 		"heures_de_travail" : self.heures_de_travail,
-		"stock" : self.stock.json(),
+		"stock" : self.stock.json_extended(),
 	}
 
 class Facture (models.Model):
