@@ -195,8 +195,8 @@ class Operation (models.Model):
 	def __str__(self):
 		return self.nom
 	def costs(self):
-    lieu = Lieu.objects.get(
-        quantite_machines__machine=self.machine
+    	lieu = Lieu.objects.get(
+        	quantite_machines__machine=self.machine
     )
     pays = lieu.ville.pays
 	return (
